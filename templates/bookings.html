@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}My trips · Roamly{% endblock %}
+{% block content %}
+<section class="page-header"><span class="eyebrow">YOUR ADVENTURES</span><h1>Trips worth <em>remembering.</em></h1><p>All the details for where you're headed next.</p></section>
+<section class="page-content">{% if bookings %}<div class="booking-list">{% for booking in bookings %}<article class="booking-row"><span class="booking-icon">✳</span><div><span class="eyebrow">{{ booking.tour.destination }} · {{ booking.travel_date.strftime('%b %d, %Y') }}</span><h3>{{ booking.tour.title }}</h3><p>{{ booking.travelers }} traveler{{ '' if booking.travelers == 1 else 's' }} · {{ booking.status|title }}</p></div><strong>${{ '%.2f'|format(booking.total_price) }}</strong></article>{% endfor %}</div>{% else %}<div class="empty-state"><span>✳</span><h3>Your next trip is waiting.</h3><p>Find an experience that feels like you.</p><a href="{{ url_for('index') }}">Explore experiences ↗</a></div>{% endif %}</section>
+{% endblock %}

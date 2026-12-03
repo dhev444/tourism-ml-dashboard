@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Roamly · Travel better{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">r</span> roamly<span class="brand-dot">.</span></a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Explore</a>
+      {% if current_user.is_authenticated %}
+        {% if current_user.role == 'tourist' %}
+          <a href="{{ url_for('my_bookings') }}">My trips</a><a href="{{ url_for('itinerary') }}">Itinerary</a>
+        {% elif current_user.role in ['operator', 'admin'] %}
+          <a href="{{ url_for('manage_tours') }}">Manage tours</a>
+        {% endif %}
+        {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Analytics</a>{% endif %}
+        <span class="nav-user">{{ current_user.name }}</span>
+        <form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button">Log out</button></form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a><a class="button button-small" href="{{ url_for('register') }}">Get started <span>↗</span></a>
+      {% endif %}
+    </div>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">r</span> roamly<span class="brand-dot">.</span></a><span>Find your next somewhere.</span><span>Tourism Management · ML Demo</span></footer>
+  <button class="chat-launch" id="chat-launch" aria-label="Open travel assistant">✳</button>
+  <section class="chat-panel hidden" id="chat-panel">
+    <div class="chat-head"><div><strong>Roamly assistant</strong><small>Here to help, anytime</small></div><button id="chat-close" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="chat-messages"><p class="bot-message">Hi there! Ask me about finding tours, booking, or recommendations.</p></div>
+    <form id="chat-form"><input id="chat-input" placeholder="Ask a question..." autocomplete="off" required><button aria-label="Send message">↑</button></form>
+  </section>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My itinerary · Roamly{% endblock %}
+{% block content %}
+<section class="page-header"><span class="eyebrow">MAKE IT YOUR OWN</span><h1>A trip, <em>your way.</em></h1><p>Keep all your little plans in one lovely place.</p></section>
+<section class="page-content itinerary-layout"><form class="panel form-stack" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Add a plan</h2><label>Activity<input name="title" placeholder="Sunrise walk, coffee stop..." required></label><label>Date<input type="date" name="item_date" min="{{ today }}" required></label><label>Notes<input name="notes" placeholder="A detail to remember"></label><button class="button">Add to itinerary <span>↗</span></button></form>
+<div class="itinerary-list">{% if items %}{% for item in items %}<article class="itinerary-item"><div class="date-tile"><strong>{{ item.item_date.strftime('%d') }}</strong><span>{{ item.item_date.strftime('%b') }}</span></div><div><h3>{{ item.title }}</h3>{% if item.notes %}<p>{{ item.notes }}</p>{% endif %}</div><form method="post" action="{{ url_for('delete_itinerary_item', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-button" aria-label="Remove item">×</button></form></article>{% endfor %}{% else %}<div class="empty-state"><span>✳</span><h3>Your itinerary starts here.</h3><p>Add the little moments you're looking forward to.</p></div>{% endif %}</div></section>
+{% endblock %}

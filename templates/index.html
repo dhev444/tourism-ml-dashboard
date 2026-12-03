@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="live-dot"></span> A LITTLE MORE YOU, A LOT MORE WORLD</span>
+    <h1>Somewhere<br>is calling<span class="hero-period">.</span></h1>
+    <p>Thoughtful trips, local stories, and the kind of moments that stay with you. Your next great story starts here.</p>
+    <a class="button" href="#discover">Find your somewhere <span>↗</span></a>
+    <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>☼</i><i>◈</i><i>+</i></div><span>Loved by <strong>2,400+</strong> curious travelers</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-photo photo-hero"><div class="photo-caption"><span>THE PINK CITY</span><strong>Jaipur, India</strong></div></div>
+    <div class="floating-note"><span class="note-icon">✳</span><div><strong>Your next chapter</strong><small>is closer than you think</small></div></div>
+    <div class="hero-stamp">GO<br>WHERE<br>YOU GROW <span>✳</span></div>
+  </div>
+  <div class="hero-index"><span>01</span><i></i><span>04</span></div>
+</section>
+<section class="stats-strip">
+  <div><strong>120<span>+</span></strong><small>curated experiences</small></div><i></i>
+  <div><strong>18</strong><small>beautiful destinations</small></div><i></i>
+  <div><strong>4.9<span>/5</span></strong><small>traveler happiness</small></div><div class="stats-note">Made for the<br><em>way you wander.</em></div>
+</section>
+{% if suggestions %}
+<section class="suggestions section-shell">
+  <div class="section-heading"><div><span class="eyebrow">PICKED FOR YOU</span><h2>A little more <em>your kind</em> of trip.</h2><p>Recommendations that get better with every trip.</p></div></div>
+  <div class="tour-grid">{% for tour in suggestions %}{% with tour=tour, price=prices[tour.id], compact=true %}{% include "tour_card.html" %}{% endwith %}{% endfor %}</div>
+</section>
+{% endif %}
+<section class="discover section-shell" id="discover">
+  <div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Find your <em>somewhere.</em></h2><p>Small-group adventures, led by people who call it home.</p></div>
+    <form class="search-form" method="get" action="{{ url_for('index') }}"><input name="q" value="{{ request.args.get('q', '') }}" placeholder="Try “mountains” or “Jaipur”"><select name="category"><option value="">All experiences</option>{% for category in categories %}<option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select><button aria-label="Search tours">↗</button></form>
+  </div>
+  {% if tours %}<div class="tour-grid">{% for tour in tours %}{% with tour=tour, price=prices[tour.id] %}{% include "tour_card.html" %}{% endwith %}{% endfor %}</div>{% else %}<div class="empty-state"><span>⌕</span><h3>No trips found just yet.</h3><p>Try a different search or explore all experiences.</p><a href="{{ url_for('index') }}">Clear filters ↗</a></div>{% endif %}
+</section>
+<section class="closing-banner"><div><span class="eyebrow">THE WORLD IS WIDE OPEN</span><h2>Take the scenic<br><em>route.</em></h2></div><a class="button button-light" href="{{ url_for('register') }}">Make it yours <span>↗</span></a><span class="banner-sun">✳</span></section>
+{% endblock %}

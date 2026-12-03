@@ -1,0 +1,23 @@
+<article class="tour-card">
+  <div class="tour-image {% if tour.category == 'Adventure' %}image-adventure{% elif tour.category == 'Nature' %}image-nature{% elif tour.destination == 'Agra' %}image-agra{% else %}image-jaipur{% endif %}">
+    {% if tour.image_url %}<img src="{{ tour.image_url }}" alt="{{ tour.destination }}">{% endif %}
+    <span class="category-pill">{{ tour.category }}</span><span class="image-spark">✳</span>
+  </div>
+  <div class="tour-details"><div class="tour-location"><span>⌖</span> {{ tour.destination }} <span class="dot-sep">·</span> {{ tour.duration_days }} {% if tour.duration_days == 1 %}day{% else %}days{% endif %}</div>
+    <h3>{{ tour.title }}</h3><p>{{ tour.description }}</p>
+    <div class="tour-bottom"><div><strong>${{ '%.0f'|format(price) }}</strong><small> / person</small></div>
+      {% if current_user.is_authenticated and current_user.role == 'tourist' %}
+      <button class="button button-small book-trigger" data-tour="{{ tour.id }}" data-title="{{ tour.title }}">Book this trip <span>↗</span></button>
+      {% elif not current_user.is_authenticated %}<a class="button button-small" href="{{ url_for('login') }}">Explore trip <span>↗</span></a>
+      {% endif %}
+    </div>
+    {% if current_user.is_authenticated and current_user.role == 'tourist' %}
+    <form class="booking-inline hidden" id="booking-{{ tour.id }}" action="{{ url_for('book_tour', tour_id=tour.id) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Travel date<input type="date" name="travel_date" min="{{ today }}" required></label><label>Travelers<input type="number" name="travelers" min="1" max="20" value="1" required></label><button class="button button-small">Confirm booking</button>
+    </form>
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.role == 'tourist' %}
+    <details class="review-form"><summary>Leave a review</summary><form action="{{ url_for('add_review', tour_id=tour.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="rating" required><option value="">Rating</option>{% for n in range(5, 0, -1) %}<option value="{{ n }}">{{ n }} / 5</option>{% endfor %}</select><input name="text" maxlength="1000" placeholder="Share your experience" required><button aria-label="Submit review">↗</button></form></details>
+    {% endif %}
+  </div>
+</article>

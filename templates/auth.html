@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Welcome back' }} · Roamly{% endblock %}
+{% block content %}
+<section class="auth-page"><div class="auth-art"><span class="eyebrow">YOUR NEXT CHAPTER</span><h1>The world<br>looks good<br><em>on you.</em></h1><p>Go beyond the itinerary. Find the places, people, and moments that make a trip yours.</p><span class="auth-sun">✳</span></div>
+<div class="auth-card"><span class="eyebrow">{{ 'START WANDERING' if mode == 'register' else 'GOOD TO HAVE YOU BACK' }}</span><h2>{{ 'Make yourself at home.' if mode == 'register' else 'Pick up where you left off.' }}</h2><p>{{ 'Create an account to find your kind of trip.' if mode == 'register' else 'Sign in and let the next adventure find you.' }}</p>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode == 'register' %}<label>Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" required></label>{% endif %}
+<label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" minlength="{{ 8 if mode == 'register' else 1 }}" placeholder="At least 8 characters" required></label>
+{% if mode == 'register' %}<label>I'm here as<select name="role"><option value="tourist">A curious traveler</option><option value="operator">A tour operator</option></select></label>{% endif %}
+<button class="button button-wide">{{ 'Create my account' if mode == 'register' else 'Sign in' }} <span>↗</span></button></form>
+<div class="auth-switch">{{ 'Already have an account?' if mode == 'register' else 'New around here?' }} <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ 'Sign in' if mode == 'register' else 'Create an account' }} ↗</a></div>
+{% if mode == 'login' %}<div class="demo-hint">Demo admin: <strong>admin@example.com</strong> · <strong>ChangeMe123!</strong><br>Change the demo password before deployment.</div>{% endif %}
+</div></section>
+{% endblock %}
