@@ -1,6 +1,11 @@
-Flask
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-Login>=0.6,<1.0
+Flask-WTF>=1.2,<2.0
+scikit-learn>=1.4,<2.0
+matplotlib>=3.8,<4.0
+pandas>=2.2,<4.0
+seaborn>=0.13,<1.0
+streamlit>=1.40,<2.0
+xgboost>=2.1,<4.0
 gunicorn
-pandas
-numpy
-scikit-learn
-joblib
